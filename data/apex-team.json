@@ -84,7 +84,6 @@
   "academyRoster": [],
   "playersTable": [
     {
-      "id": "tp-1",
       "nickname": "Tranki",
       "realName": "Алексей Волков",
       "role": "IGL / CAPTAIN",
@@ -93,25 +92,22 @@
       "matchesPlayed": 0,
       "isMvp": false,
       "isTopPerformer": false,
-      "nominations": [
-        "Капитан года"
-      ],
-      "notes": "Капитан основы"
+      "nominations": [],
+      "notes": "Капитан основы",
+      "id": "tp-1"
     },
     {
-      "id": "tp-2",
       "nickname": "Pinkyy",
       "realName": "Даниил Колбасенко",
       "role": "DUELIST",
       "division": "Основной состав",
       "rating": "1.39",
       "matchesPlayed": 0,
-      "isMvp": true,
+      "isMvp": false,
       "isTopPerformer": false,
-      "nominations": [
-        "MVP CIS Cup S3"
-      ],
-      "notes": "Лидер по фрагам и энтри"
+      "nominations": [],
+      "notes": "",
+      "id": "tp-2"
     },
     {
       "id": "tp-3",
@@ -192,28 +188,28 @@
       "time": "19:00",
       "tournament": "CIS CUP",
       "format": "BO3",
-      "status": "finished",
-      "score": "2:0",
+      "status": "upcoming",
+      "score": "",
       "lineup": [
         "Tranki",
         "Pinkyy",
         "Onyxx",
         "D1or",
-        "mQpeek"
+        "light"
       ],
       "playerStats": [
         {
           "nickname": "Tranki",
-          "kills": 38,
-          "deaths": 2,
+          "kills": 0,
+          "deaths": 0,
           "assists": 0,
           "adr": 0,
-          "isMvp": true
+          "isMvp": false
         },
         {
           "nickname": "Pinkyy",
-          "kills": 3,
-          "deaths": 5,
+          "kills": 0,
+          "deaths": 0,
           "assists": 0,
           "adr": 0,
           "isMvp": false
@@ -243,7 +239,7 @@
           "isMvp": false
         }
       ],
-      "id": "m-1797612303029-1vusq"
+      "id": "m-1797613249502-6qu9f"
     }
   ]
 }

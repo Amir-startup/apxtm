@@ -17,6 +17,7 @@ import { PlayersTable } from "./PlayersTable";
 import { MatchesSection } from "./MatchesSection";
 import { TrophiesSection } from "./TrophiesSection";
 import { CoachPanel } from "./CoachPanel";
+import { FloatingWaveBackground } from "./FloatingWaveBackground";
 
 const STORAGE_KEY = "apex_team_hub_v4";
 
@@ -164,9 +165,11 @@ export function ApexHub() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col apex-grid-bg">
+    <div className="relative min-h-screen flex flex-col">
+      <FloatingWaveBackground />
+
       {/* Top Sticky Navbar */}
-      <header className="sticky top-0 z-40 border-b border-red-600/25 bg-[#060608]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-red-600/25 bg-[#060608]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 py-3">
           <button
             type="button"
@@ -229,7 +232,7 @@ export function ApexHub() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <HeroBanner
           teamName={data.teamName}
           tagline={data.tagline}
@@ -295,7 +298,7 @@ export function ApexHub() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-[#050507] py-8">
+      <footer className="relative z-10 border-t border-white/10 bg-[#050507]/90 backdrop-blur-sm py-8">
         <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-zinc-500 font-mono">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 bg-[#ff1a24]" />
