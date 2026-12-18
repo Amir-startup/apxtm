@@ -41,7 +41,7 @@ export function CoachPanel({
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordInput.trim() === (coach.password || "apex2026")) {
+    if (passwordInput.trim() === (coach.password || "jihawdlhjls;a'")) {
       setUnlocked(true);
       setAuthError("");
       setPasswordInput("");
@@ -140,9 +140,6 @@ export function CoachPanel({
                   </button>
                 </div>
                 {authError && <div className="font-mono text-xs text-red-400">{authError}</div>}
-                <div className="font-mono text-[10px] text-zinc-500">
-                  Пароль по умолчанию: <code className="text-zinc-300">apex2026</code>
-                </div>
               </form>
             ) : (
               <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-4 space-y-3">
@@ -279,8 +276,6 @@ export function CoachPanel({
                 >
                   <option value="Основной состав">Основной состав</option>
                   <option value="Запас основы">Запас основы</option>
-                  <option value="Академия">Академия</option>
-                  <option value="Запас академии">Запас академии</option>
                   <option value="Кандидат">Кандидат</option>
                 </select>
                 <input

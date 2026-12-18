@@ -3,13 +3,13 @@ import { ApexTeamData } from "./types";
 export const DEFAULT_APEX_DATA: ApexTeamData = {
   teamName: "APEX TEAM",
   tagline: "ESPORTS PROGRAM + FOR THOSE WHO BELIEVE",
-  seasonLabel: "SEASON 2026 // MAIN & ACADEMY",
+  seasonLabel: "SEASON 2026 // MAIN ROSTER",
   coach: {
     nickname: "Lontef",
     realName: "Кошкомальчиков Фембой",
     role: "COACH / CAPTAIN",
     photoUrl: "/players/coach-lontef.png",
-    password: "apex2026",
+    password: "jihawdlhjls;a'",
   },
   mainRoster: [
     {

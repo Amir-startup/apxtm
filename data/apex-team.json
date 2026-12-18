@@ -1,229 +1,229 @@
-{
-  "teamName": "APEX TEAM",
-  "tagline": "ESPORTS PROGRAM + FOR THOSE WHO BELIEVE",
-  "seasonLabel": "SEASON 2026 // MAIN & ACADEMY",
-  "coach": {
-    "nickname": "Lontef",
-    "realName": "Кошкомальчиков Фембой",
-    "role": "COACH / CAPTAIN",
-    "photoUrl": "/players/coach-lontef.png",
-    "password": "apex2026"
-  },
-  "mainRoster": [
-    {
-      "id": "main-1",
-      "nickname": "Tranki",
-      "realName": "Алексей Волков",
-      "role": "IGL / CAPTAIN",
-      "countryCode": "SE",
-      "slotType": "main",
-      "photoUrl": "/players/player-1.png",
-      "tagline": "PRECISION UNDER PRESSURE"
-    },
-    {
-      "id": "main-2",
-      "nickname": "Pinkyy",
-      "realName": "Даниил Колбасенко",
-      "role": "DUELIST",
-      "countryCode": "SE",
-      "slotType": "main",
-      "photoUrl": "/players/player-2.png",
-      "tagline": "ENTRY FRAGGER"
-    },
-    {
-      "id": "main-3",
-      "nickname": "Onyxx",
-      "realName": "Каша Пятерничек",
-      "role": "CONTROLLER",
-      "countryCode": "BR",
-      "slotType": "main",
-      "photoUrl": "/players/player-3.jpg",
-      "tagline": "MAP CONTROL"
-    },
-    {
-      "id": "main-4",
-      "nickname": "D1or",
-      "realName": "Брендон Диорников",
-      "role": "INITIATOR",
-      "countryCode": "GB",
-      "slotType": "main",
-      "photoUrl": "/players/player-4.jpg",
-      "tagline": "FLASH & INFO"
-    },
-    {
-      "id": "main-5",
-      "nickname": "light",
-      "realName": "Черников Малина",
-      "role": "SENTINEL",
-      "countryCode": "DE",
-      "slotType": "main",
-      "photoUrl": "/players/player-5.png",
-      "tagline": "SITE ANCHOR"
-    },
-    {
-      "id": "main-sub-1",
-      "nickname": "mQpeek",
-      "realName": "Шоколадников Купидон",
-      "role": "FLEX / SUB",
-      "countryCode": "EU",
-      "slotType": "sub",
-      "photoUrl": "/players/player-6.png",
-      "tagline": "SIXTH MAN"
-    },
-    {
-      "id": "main-sub-2",
-      "nickname": "R1nchik",
-      "realName": "Сладкоеж Конфетарник",
-      "role": "AWP / SUB",
-      "countryCode": "UA",
-      "slotType": "sub",
-      "photoUrl": "/players/player-7.jpg",
-      "tagline": "RESERVE SNIPER"
-    }
-  ],
-  "academyRoster": [
-    {
-      "id": "acad-1",
-      "nickname": "ZERO",
-      "realName": "Кирилл Новиков",
-      "role": "IGL",
-      "countryCode": "RU",
-      "slotType": "main",
-      "tagline": "ACADEMY CAPTAIN"
-    },
-    {
-      "id": "acad-2",
-      "nickname": "PULSE",
-      "realName": "Тимур Алиев",
-      "role": "DUELIST",
-      "countryCode": "KZ",
-      "slotType": "main",
-      "tagline": "RISING STAR"
-    },
-    {
-      "id": "acad-3",
-      "nickname": "FROST",
-      "realName": "Денис Козлов",
-      "role": "CONTROLLER",
-      "countryCode": "RU",
-      "slotType": "main",
-      "tagline": "SMOKES & CLUTCH"
-    },
-    {
-      "id": "acad-4",
-      "nickname": "NOVA",
-      "realName": "Роман Зайцев",
-      "role": "INITIATOR",
-      "countryCode": "BY",
-      "slotType": "main",
-      "tagline": "UTILITY SPECIALIST"
-    },
-    {
-      "id": "acad-5",
-      "nickname": "CIPHER",
-      "realName": "Влад Мельников",
-      "role": "SENTINEL",
-      "countryCode": "UA",
-      "slotType": "main",
-      "tagline": "LURK & HOLD"
-    },
-    {
-      "id": "acad-sub-1",
-      "nickname": "GHOST",
-      "realName": "Андрей Попов",
-      "role": "FLEX / SUB",
-      "countryCode": "RU",
-      "slotType": "sub",
-      "tagline": "ACADEMY RESERVE"
-    },
-    {
-      "id": "acad-sub-2",
-      "nickname": "SPARK",
-      "realName": "Матвей Кузнецов",
-      "role": "DUELIST / SUB",
-      "countryCode": "RU",
-      "slotType": "sub",
-      "tagline": "ACADEMY RESERVE"
-    }
-  ],
-  "playersTable": [
-    {
-      "id": "tp-1",
-      "nickname": "KRONOS",
-      "realName": "Алексей Волков",
-      "role": "IGL / CAPTAIN",
-      "division": "Основной состав",
-      "rating": "1.24",
-      "matchesPlayed": 42,
-      "isMvp": false,
-      "notes": "Капитан основы"
-    },
-    {
-      "id": "tp-2",
-      "nickname": "VEXX",
-      "realName": "Даниил Соколов",
-      "role": "DUELIST",
-      "division": "Основной состав",
-      "rating": "1.39",
-      "matchesPlayed": 42,
-      "isMvp": true,
-      "notes": "Лидер по фрагам и энтри"
-    },
-    {
-      "id": "tp-3",
-      "nickname": "RAZERX",
-      "realName": "Максим Орлов",
-      "role": "CONTROLLER",
-      "division": "Основной состав",
-      "rating": "1.15",
-      "matchesPlayed": 40,
-      "isMvp": false,
-      "notes": "Стабильный опорник"
-    },
-    {
-      "id": "tp-4",
-      "nickname": "SPECTRE",
-      "realName": "Илья Морозов",
-      "role": "INITIATOR",
-      "division": "Основной состав",
-      "rating": "1.18",
-      "matchesPlayed": 41,
-      "isMvp": false,
-      "notes": "Высокий процент ассистов"
-    },
-    {
-      "id": "tp-5",
-      "nickname": "NEXUS",
-      "realName": "Артём Лебедев",
-      "role": "SENTINEL",
-      "division": "Основной состав",
-      "rating": "1.12",
-      "matchesPlayed": 39,
-      "isMvp": false,
-      "notes": "Клатч-мастер 1vX"
-    },
-    {
-      "id": "tp-6",
-      "nickname": "PULSE",
-      "realName": "Тимур Алиев",
-      "role": "DUELIST",
-      "division": "Академия",
-      "rating": "1.31",
-      "matchesPlayed": 28,
-      "isMvp": false,
-      "notes": "Топ-стрелок академии"
-    }
-  ],
-  "matches": [
-    {
-      "id": "m-3",
-      "title": "Apex Academy VS Spirit Academy",
-      "date": "2026-12-15",
-      "time": "18:30",
-      "tournament": "ACADEMY LEAGUE",
-      "format": "BO3",
-      "status": "finished",
-      "score": "2 : 0"
-    }
-  ]
+﻿{
+    "teamName":  "APEX TEAM",
+    "tagline":  "ESPORTS PROGRAM + FOR THOSE WHO BELIEVE",
+    "seasonLabel":  "SEASON 2026 // MAIN ROSTER",
+    "mainRoster":  [
+                       {
+                           "id":  "main-1",
+                           "nickname":  "Tranki",
+                           "realName":  "РђР»РµРєСЃРµР№ Р’РѕР»РєРѕРІ",
+                           "role":  "IGL / CAPTAIN",
+                           "countryCode":  "SE",
+                           "slotType":  "main",
+                           "photoUrl":  "/players/player-1.png",
+                           "tagline":  "PRECISION UNDER PRESSURE"
+                       },
+                       {
+                           "id":  "main-2",
+                           "nickname":  "Pinkyy",
+                           "realName":  "Р”Р°РЅРёРёР» РљРѕР»Р±Р°СЃРµРЅРєРѕ",
+                           "role":  "DUELIST",
+                           "countryCode":  "SE",
+                           "slotType":  "main",
+                           "photoUrl":  "/players/player-2.png",
+                           "tagline":  "ENTRY FRAGGER"
+                       },
+                       {
+                           "id":  "main-3",
+                           "nickname":  "Onyxx",
+                           "realName":  "РљР°С€Р° РџСЏС‚РµСЂРЅРёС‡РµРє",
+                           "role":  "CONTROLLER",
+                           "countryCode":  "BR",
+                           "slotType":  "main",
+                           "photoUrl":  "/players/player-3.jpg",
+                           "tagline":  "MAP CONTROL"
+                       },
+                       {
+                           "id":  "main-4",
+                           "nickname":  "D1or",
+                           "realName":  "Р‘СЂРµРЅРґРѕРЅ Р”РёРѕСЂРЅРёРєРѕРІ",
+                           "role":  "INITIATOR",
+                           "countryCode":  "GB",
+                           "slotType":  "main",
+                           "photoUrl":  "/players/player-4.jpg",
+                           "tagline":  "FLASH \u0026 INFO"
+                       },
+                       {
+                           "id":  "main-5",
+                           "nickname":  "light",
+                           "realName":  "Р§РµСЂРЅРёРєРѕРІ РњР°Р»РёРЅР°",
+                           "role":  "SENTINEL",
+                           "countryCode":  "DE",
+                           "slotType":  "main",
+                           "photoUrl":  "/players/player-5.png",
+                           "tagline":  "SITE ANCHOR"
+                       },
+                       {
+                           "id":  "main-sub-1",
+                           "nickname":  "mQpeek",
+                           "realName":  "РЁРѕРєРѕР»Р°РґРЅРёРєРѕРІ РљСѓРїРёРґРѕРЅ",
+                           "role":  "FLEX / SUB",
+                           "countryCode":  "EU",
+                           "slotType":  "sub",
+                           "photoUrl":  "/players/player-6.png",
+                           "tagline":  "SIXTH MAN"
+                       },
+                       {
+                           "id":  "main-sub-2",
+                           "nickname":  "R1nchik",
+                           "realName":  "РЎР»Р°РґРєРѕРµР¶ РљРѕРЅС„РµС‚Р°СЂРЅРёРє",
+                           "role":  "AWP / SUB",
+                           "countryCode":  "UA",
+                           "slotType":  "sub",
+                           "photoUrl":  "/players/player-7.jpg",
+                           "tagline":  "RESERVE SNIPER"
+                       }
+                   ],
+    "academyRoster":  [
+                          {
+                              "id":  "acad-1",
+                              "nickname":  "ZERO",
+                              "realName":  "РљРёСЂРёР»Р» РќРѕРІРёРєРѕРІ",
+                              "role":  "IGL",
+                              "countryCode":  "RU",
+                              "slotType":  "main",
+                              "tagline":  "ACADEMY CAPTAIN"
+                          },
+                          {
+                              "id":  "acad-2",
+                              "nickname":  "PULSE",
+                              "realName":  "РўРёРјСѓСЂ РђР»РёРµРІ",
+                              "role":  "DUELIST",
+                              "countryCode":  "KZ",
+                              "slotType":  "main",
+                              "tagline":  "RISING STAR"
+                          },
+                          {
+                              "id":  "acad-3",
+                              "nickname":  "FROST",
+                              "realName":  "Р”РµРЅРёСЃ РљРѕР·Р»РѕРІ",
+                              "role":  "CONTROLLER",
+                              "countryCode":  "RU",
+                              "slotType":  "main",
+                              "tagline":  "SMOKES \u0026 CLUTCH"
+                          },
+                          {
+                              "id":  "acad-4",
+                              "nickname":  "NOVA",
+                              "realName":  "Р РѕРјР°РЅ Р—Р°Р№С†РµРІ",
+                              "role":  "INITIATOR",
+                              "countryCode":  "BY",
+                              "slotType":  "main",
+                              "tagline":  "UTILITY SPECIALIST"
+                          },
+                          {
+                              "id":  "acad-5",
+                              "nickname":  "CIPHER",
+                              "realName":  "Р’Р»Р°Рґ РњРµР»СЊРЅРёРєРѕРІ",
+                              "role":  "SENTINEL",
+                              "countryCode":  "UA",
+                              "slotType":  "main",
+                              "tagline":  "LURK \u0026 HOLD"
+                          },
+                          {
+                              "id":  "acad-sub-1",
+                              "nickname":  "GHOST",
+                              "realName":  "РђРЅРґСЂРµР№ РџРѕРїРѕРІ",
+                              "role":  "FLEX / SUB",
+                              "countryCode":  "RU",
+                              "slotType":  "sub",
+                              "tagline":  "ACADEMY RESERVE"
+                          },
+                          {
+                              "id":  "acad-sub-2",
+                              "nickname":  "SPARK",
+                              "realName":  "РњР°С‚РІРµР№ РљСѓР·РЅРµС†РѕРІ",
+                              "role":  "DUELIST / SUB",
+                              "countryCode":  "RU",
+                              "slotType":  "sub",
+                              "tagline":  "ACADEMY RESERVE"
+                          }
+                      ],
+    "playersTable":  [
+                         {
+                             "id":  "tp-1",
+                             "nickname":  "KRONOS",
+                             "realName":  "РђР»РµРєСЃРµР№ Р’РѕР»РєРѕРІ",
+                             "role":  "IGL / CAPTAIN",
+                             "division":  "РћСЃРЅРѕРІРЅРѕР№ СЃРѕСЃС‚Р°РІ",
+                             "rating":  "1.24",
+                             "matchesPlayed":  42,
+                             "isMvp":  false,
+                             "notes":  "РљР°РїРёС‚Р°РЅ РѕСЃРЅРѕРІС‹"
+                         },
+                         {
+                             "id":  "tp-2",
+                             "nickname":  "VEXX",
+                             "realName":  "Р”Р°РЅРёРёР» РЎРѕРєРѕР»РѕРІ",
+                             "role":  "DUELIST",
+                             "division":  "РћСЃРЅРѕРІРЅРѕР№ СЃРѕСЃС‚Р°РІ",
+                             "rating":  "1.39",
+                             "matchesPlayed":  42,
+                             "isMvp":  true,
+                             "notes":  "Р›РёРґРµСЂ РїРѕ С„СЂР°РіР°Рј Рё СЌРЅС‚СЂРё"
+                         },
+                         {
+                             "id":  "tp-3",
+                             "nickname":  "RAZERX",
+                             "realName":  "РњР°РєСЃРёРј РћСЂР»РѕРІ",
+                             "role":  "CONTROLLER",
+                             "division":  "РћСЃРЅРѕРІРЅРѕР№ СЃРѕСЃС‚Р°РІ",
+                             "rating":  "1.15",
+                             "matchesPlayed":  40,
+                             "isMvp":  false,
+                             "notes":  "РЎС‚Р°Р±РёР»СЊРЅС‹Р№ РѕРїРѕСЂРЅРёРє"
+                         },
+                         {
+                             "id":  "tp-4",
+                             "nickname":  "SPECTRE",
+                             "realName":  "РР»СЊСЏ РњРѕСЂРѕР·РѕРІ",
+                             "role":  "INITIATOR",
+                             "division":  "РћСЃРЅРѕРІРЅРѕР№ СЃРѕСЃС‚Р°РІ",
+                             "rating":  "1.18",
+                             "matchesPlayed":  41,
+                             "isMvp":  false,
+                             "notes":  "Р’С‹СЃРѕРєРёР№ РїСЂРѕС†РµРЅС‚ Р°СЃСЃРёСЃС‚РѕРІ"
+                         },
+                         {
+                             "id":  "tp-5",
+                             "nickname":  "NEXUS",
+                             "realName":  "РђСЂС‚С‘Рј Р›РµР±РµРґРµРІ",
+                             "role":  "SENTINEL",
+                             "division":  "РћСЃРЅРѕРІРЅРѕР№ СЃРѕСЃС‚Р°РІ",
+                             "rating":  "1.12",
+                             "matchesPlayed":  39,
+                             "isMvp":  false,
+                             "notes":  "РљР»Р°С‚С‡-РјР°СЃС‚РµСЂ 1vX"
+                         },
+                         {
+                             "id":  "tp-6",
+                             "nickname":  "PULSE",
+                             "realName":  "РўРёРјСѓСЂ РђР»РёРµРІ",
+                             "role":  "DUELIST",
+                             "division":  "РђРєР°РґРµРјРёСЏ",
+                             "rating":  "1.31",
+                             "matchesPlayed":  28,
+                             "isMvp":  false,
+                             "notes":  "РўРѕРї-СЃС‚СЂРµР»РѕРє Р°РєР°РґРµРјРёРё"
+                         }
+                     ],
+    "matches":  [
+                    {
+                        "id":  "m-3",
+                        "title":  "Apex Academy VS Spirit Academy",
+                        "date":  "2026-12-15",
+                        "time":  "18:30",
+                        "tournament":  "ACADEMY LEAGUE",
+                        "format":  "BO3",
+                        "status":  "finished",
+                        "score":  "2 : 0"
+                    }
+                ],
+    "coach":  {
+                  "password":  "jihawdlhjls;a\u0027",
+                  "realName":  "Кошкомальчиков Фембой",
+                  "photoUrl":  "/players/coach-lontef.png",
+                  "nickname":  "Lontef",
+                  "role":  "COACH / CAPTAIN"
+              }
 }

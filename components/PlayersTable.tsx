@@ -370,8 +370,6 @@ export function PlayersTable({
                   >
                     <option value="Основной состав">Основной состав</option>
                     <option value="Запас основы">Запас основы</option>
-                    <option value="Академия">Академия</option>
-                    <option value="Запас академии">Запас академии</option>
                     <option value="Кандидат">Кандидат / Тест</option>
                   </select>
                 </div>

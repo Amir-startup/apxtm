@@ -125,7 +125,7 @@ export function HeroBanner({
                   href="#rosters"
                   className="rounded border border-red-500/40 bg-red-950/30 px-3.5 py-2 font-mono text-xs font-semibold tracking-wider text-red-200 hover:bg-red-600 hover:text-white transition"
                 >
-                  СОСТАВЫ (7+7)
+                  СОСТАВ (5+2)
                 </a>
                 <a
                   href="#players-table"

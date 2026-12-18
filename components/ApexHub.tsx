@@ -221,7 +221,6 @@ export function ApexHub() {
 
         <RosterSection
           mainRoster={data.mainRoster}
-          academyRoster={data.academyRoster}
           editMode={editMode}
           onToggleEditMode={() => setEditMode((v) => !v)}
           onUpdateMember={handleUpdateMember}
@@ -267,7 +266,7 @@ export function ApexHub() {
             <span className="text-zinc-300 font-bold">APEX TEAM</span>
             <span>{"//"} ESPORTS ORGANIZATION</span>
           </div>
-          <div>MAIN ROSTER (5+2) • ACADEMY (5+2) • PLAYERS TABLE & MVP • MATCHES</div>
+          <div>MAIN ROSTER (5+2) • PLAYERS TABLE & MVP • MATCHES • COACH PANEL</div>
         </div>
       </footer>
     </div>

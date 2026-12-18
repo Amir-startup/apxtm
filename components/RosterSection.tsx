@@ -7,7 +7,6 @@ import { PlayerSilhouette } from "./PlayerSilhouette";
 
 interface RosterSectionProps {
   mainRoster: RosterMember[];
-  academyRoster: RosterMember[];
   editMode: boolean;
   onToggleEditMode: () => void;
   onUpdateMember: (division: DivisionType, updated: RosterMember) => void;
@@ -95,7 +94,6 @@ function RosterCard({
 
 export function RosterSection({
   mainRoster,
-  academyRoster,
   editMode,
   onToggleEditMode,
   onUpdateMember,
@@ -104,9 +102,6 @@ export function RosterSection({
 }: RosterSectionProps) {
   const mainStarters = mainRoster.filter((p) => p.slotType === "main").slice(0, 5);
   const mainSubs = mainRoster.filter((p) => p.slotType === "sub").slice(0, 2);
-
-  const acadStarters = academyRoster.filter((p) => p.slotType === "main").slice(0, 5);
-  const acadSubs = academyRoster.filter((p) => p.slotType === "sub").slice(0, 2);
 
   const [photoInputMode, setPhotoInputMode] = useState<"url" | "file">("file");
 
@@ -132,10 +127,10 @@ export function RosterSection({
         <div>
           <div className="flex items-center gap-2 font-mono text-xs tracking-widest text-red-500 uppercase">
             <span className="h-2 w-2 bg-red-500" />
-            ACTIVE LINEUPS // 7 MAIN + 7 ACADEMY
+            ACTIVE LINEUP // 5 MAIN + 2 SUB
           </div>
           <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-wide text-white uppercase">
-            СОСТАВЫ КОМАНДЫ <span className="text-[#ff1a24]">APEX TEAM</span>
+            СОСТАВ КОМАНДЫ <span className="text-[#ff1a24]">APEX TEAM</span>
           </h2>
         </div>
 
@@ -193,53 +188,6 @@ export function RosterSection({
                 division="main"
                 editMode={editMode}
                 onEdit={() => setEditingMember({ division: "main", member: { ...player } })}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ACADEMY ROSTER: 5 Main + 2 Subs */}
-      <div className="space-y-6 rounded-2xl border border-white/10 bg-[#090a0e] p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="h-6 w-1.5 bg-zinc-400 rounded-full" />
-            <h3 className="font-display text-2xl font-bold tracking-wider text-white uppercase">
-              Академия <span className="text-red-500">APEX ACADEMY</span>
-            </h3>
-            <span className="rounded-full border border-white/15 bg-zinc-900 px-3 py-0.5 font-mono text-xs text-zinc-300">
-              5 Основных + 2 Запасных
-            </span>
-          </div>
-        </div>
-
-        {/* 5 Academy Starters */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {acadStarters.map((player) => (
-            <RosterCard
-              key={player.id}
-              member={player}
-              division="academy"
-              editMode={editMode}
-              onEdit={() => setEditingMember({ division: "academy", member: { ...player } })}
-            />
-          ))}
-        </div>
-
-        {/* 2 Academy Substitutes */}
-        <div className="pt-2">
-          <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-widest text-amber-400 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            Запасные игроки академии (2)
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {acadSubs.map((player) => (
-              <RosterCard
-                key={player.id}
-                member={player}
-                division="academy"
-                editMode={editMode}
-                onEdit={() => setEditingMember({ division: "academy", member: { ...player } })}
               />
             ))}
           </div>
