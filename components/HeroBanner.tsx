@@ -9,6 +9,7 @@ interface HeroBannerProps {
   tagline: string;
   seasonLabel: string;
   players: RosterMember[];
+  canEdit: boolean;
   onClickApexTeam: () => void;
   onSelectPlayer: (player: RosterMember) => void;
 }
@@ -18,6 +19,7 @@ export function HeroBanner({
   tagline,
   seasonLabel,
   players,
+  canEdit,
   onClickApexTeam,
   onSelectPlayer,
 }: HeroBannerProps) {
@@ -47,8 +49,12 @@ export function HeroBanner({
             <button
               key={player.id}
               type="button"
-              onClick={() => onSelectPlayer(player)}
-              title={`Игрок #${idx + 1}: ${player.nickname} — нажмите чтобы редактировать`}
+              onClick={() => (canEdit ? onSelectPlayer(player) : onClickApexTeam())}
+              title={
+                canEdit
+                  ? `Игрок #${idx + 1}: ${player.nickname} — нажмите чтобы редактировать`
+                  : `Игрок #${idx + 1}: ${player.nickname}`
+              }
               className={`group relative overflow-hidden text-left focus:outline-none min-h-[240px] sm:min-h-[360px] ${
                 idx === 6 ? "col-span-2 sm:col-span-2 lg:col-span-1" : ""
               }`}
@@ -105,7 +111,7 @@ export function HeroBanner({
                       {teamName}
                     </div>
                     <div className="font-mono text-[9px] tracking-widest text-red-100/90 mt-0.5">
-                      НАЖМИ ЧТОБЫ РЕДАКТИРОВАТЬ СОСТАВ
+                      {canEdit ? "РЕЖИМ ТРЕНЕРА: ПРАВКА СОСТАВА" : "OFFICIAL ESPORTS ROSTER"}
                     </div>
                   </div>
                 </button>
@@ -138,6 +144,12 @@ export function HeroBanner({
                   className="rounded border border-white/15 bg-zinc-900/80 px-3.5 py-2 font-mono text-xs font-semibold tracking-wider text-zinc-200 hover:border-red-500/60 hover:text-white transition"
                 >
                   МАТЧИ
+                </a>
+                <a
+                  href="#trophies"
+                  className="rounded border border-amber-400/35 bg-amber-400/10 px-3.5 py-2 font-mono text-xs font-semibold tracking-wider text-amber-300 hover:bg-amber-400 hover:text-black transition"
+                >
+                  🏆 ТРОФЕИ
                 </a>
               </div>
             </div>

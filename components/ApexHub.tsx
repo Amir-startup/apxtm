@@ -9,14 +9,16 @@ import {
   RosterMember,
   TablePlayer,
   TeamMatch,
+  TrophyItem,
 } from "@/lib/types";
 import { HeroBanner } from "./HeroBanner";
 import { RosterSection } from "./RosterSection";
 import { PlayersTable } from "./PlayersTable";
 import { MatchesSection } from "./MatchesSection";
+import { TrophiesSection } from "./TrophiesSection";
 import { CoachPanel } from "./CoachPanel";
 
-const STORAGE_KEY = "apex_team_hub_v2";
+const STORAGE_KEY = "apex_team_hub_v4";
 
 function createId(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -24,7 +26,7 @@ function createId(prefix: string) {
 
 export function ApexHub() {
   const [data, setData] = useState<ApexTeamData>(DEFAULT_APEX_DATA);
-  const [editMode, setEditMode] = useState(false);
+  const [isCoachUnlocked, setIsCoachUnlocked] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
   const [editingMember, setEditingMember] = useState<{
     division: DivisionType;
@@ -85,9 +87,7 @@ export function ApexHub() {
     setTimeout(() => setSaveState("idle"), 1800);
   };
 
-  // Clicking "APEX TEAM" anywhere enables edit mode & scrolls to rosters
   const handleClickApexTeam = () => {
-    setEditMode(true);
     const el = document.getElementById("rosters");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -148,6 +148,21 @@ export function ApexHub() {
     persistData({ ...data, matches: nextList });
   };
 
+  const handleAddTrophy = (trophy: Omit<TrophyItem, "id">) => {
+    const nextTrophy: TrophyItem = { ...trophy, id: createId("tr") };
+    persistData({ ...data, trophies: [nextTrophy, ...(data.trophies || [])] });
+  };
+
+  const handleUpdateTrophy = (updated: TrophyItem) => {
+    const nextList = (data.trophies || []).map((t) => (t.id === updated.id ? updated : t));
+    persistData({ ...data, trophies: nextList });
+  };
+
+  const handleDeleteTrophy = (id: string) => {
+    const nextList = (data.trophies || []).filter((t) => t.id !== id);
+    persistData({ ...data, trophies: nextList });
+  };
+
   return (
     <div className="min-h-screen flex flex-col apex-grid-bg">
       {/* Top Sticky Navbar */}
@@ -166,9 +181,6 @@ export function ApexHub() {
               <span className="font-display text-xl font-bold tracking-wider text-white group-hover:text-red-400 transition">
                 APEX TEAM
               </span>
-              <span className="hidden sm:inline-block ml-2 rounded border border-red-500/30 bg-red-950/40 px-1.5 py-0.5 font-mono text-[9px] text-red-300">
-                EDITABLE
-              </span>
             </div>
           </button>
 
@@ -182,6 +194,9 @@ export function ApexHub() {
             <a href="#matches" className="hover:text-red-400 transition">
               Матчи
             </a>
+            <a href="#trophies" className="hover:text-amber-400 transition">
+              Трофеи
+            </a>
             <a href="#coach-panel" className="hover:text-red-400 transition">
               Капитан / Тренер
             </a>
@@ -193,17 +208,22 @@ export function ApexHub() {
                 {saveState === "saving" ? "Сохранение..." : "✓ Сохранено"}
               </span>
             )}
-            <button
-              type="button"
-              onClick={() => setEditMode((v) => !v)}
-              className={`rounded-md px-3 py-1.5 font-mono text-[11px] font-bold uppercase transition ${
-                editMode
-                  ? "bg-[#ff1a24] text-white"
-                  : "border border-white/15 bg-zinc-900 text-zinc-200 hover:border-red-500"
-              }`}
-            >
-              {editMode ? "Режим правки: ВКЛ" : "Редактировать"}
-            </button>
+            {isCoachUnlocked ? (
+              <button
+                type="button"
+                onClick={() => setIsCoachUnlocked(false)}
+                className="rounded-md bg-[#ff1a24] px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-white transition hover:bg-red-500"
+              >
+                Режим тренера: ВКЛ (Выйти)
+              </button>
+            ) : (
+              <a
+                href="#coach-panel"
+                className="rounded-md border border-white/15 bg-zinc-900 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-zinc-200 hover:border-red-500 transition"
+              >
+                Вход тренера
+              </a>
+            )}
           </div>
         </div>
       </header>
@@ -215,14 +235,16 @@ export function ApexHub() {
           tagline={data.tagline}
           seasonLabel={data.seasonLabel}
           players={data.mainRoster}
+          canEdit={isCoachUnlocked}
           onClickApexTeam={handleClickApexTeam}
-          onSelectPlayer={(player) => setEditingMember({ division: "main", member: { ...player } })}
+          onSelectPlayer={(player) =>
+            isCoachUnlocked && setEditingMember({ division: "main", member: { ...player } })
+          }
         />
 
         <RosterSection
           mainRoster={data.mainRoster}
-          editMode={editMode}
-          onToggleEditMode={() => setEditMode((v) => !v)}
+          canEdit={isCoachUnlocked}
           onUpdateMember={handleUpdateMember}
           editingMember={editingMember}
           setEditingMember={setEditingMember}
@@ -230,6 +252,7 @@ export function ApexHub() {
 
         <PlayersTable
           players={data.playersTable}
+          canEdit={isCoachUnlocked}
           onAddPlayer={handleAddTablePlayer}
           onUpdatePlayer={handleUpdateTablePlayer}
           onDeletePlayer={handleDeleteTablePlayer}
@@ -239,15 +262,28 @@ export function ApexHub() {
 
         <MatchesSection
           matches={data.matches}
+          rosterPlayers={data.mainRoster}
+          canEdit={isCoachUnlocked}
           onAddMatch={handleAddMatch}
           onUpdateMatch={handleUpdateMatch}
           onDeleteMatch={handleDeleteMatch}
           onClickApexTeam={handleClickApexTeam}
         />
 
+        <TrophiesSection
+          trophies={data.trophies || []}
+          players={data.playersTable}
+          canEdit={isCoachUnlocked}
+          onAddTrophy={handleAddTrophy}
+          onUpdateTrophy={handleUpdateTrophy}
+          onDeleteTrophy={handleDeleteTrophy}
+        />
+
         <CoachPanel
           coach={data.coach}
           players={data.playersTable}
+          unlocked={isCoachUnlocked}
+          onSetUnlocked={setIsCoachUnlocked}
           onUpdateCoach={handleUpdateCoach}
           onAddPlayer={handleAddTablePlayer}
           onUpdatePlayer={handleUpdateTablePlayer}

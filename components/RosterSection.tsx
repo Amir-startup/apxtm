@@ -7,8 +7,7 @@ import { PlayerSilhouette } from "./PlayerSilhouette";
 
 interface RosterSectionProps {
   mainRoster: RosterMember[];
-  editMode: boolean;
-  onToggleEditMode: () => void;
+  canEdit: boolean;
   onUpdateMember: (division: DivisionType, updated: RosterMember) => void;
   editingMember: { division: DivisionType; member: RosterMember } | null;
   setEditingMember: (val: { division: DivisionType; member: RosterMember } | null) => void;
@@ -75,16 +74,18 @@ function RosterCard({
             <span className="font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
               {division === "main" ? "APEX MAIN" : "APEX ACADEMY"}
             </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onEdit();
-              }}
-              className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-200 hover:bg-red-600 hover:text-white transition"
-            >
-              Изм.
-            </button>
+            {editMode && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEdit();
+                }}
+                className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-zinc-200 hover:bg-red-600 hover:text-white transition"
+              >
+                Изм.
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -94,8 +95,7 @@ function RosterCard({
 
 export function RosterSection({
   mainRoster,
-  editMode,
-  onToggleEditMode,
+  canEdit,
   onUpdateMember,
   editingMember,
   setEditingMember,
@@ -134,17 +134,11 @@ export function RosterSection({
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleEditMode}
-          className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition ${
-            editMode
-              ? "bg-[#ff1a24] text-white shadow-[0_0_20px_rgba(255,26,36,0.45)]"
-              : "border border-red-500/40 bg-red-950/30 text-red-200 hover:bg-red-600 hover:text-white"
-          }`}
-        >
-          {editMode ? "✓ Готово (Режим редактирования)" : "✎ Редактировать состав"}
-        </button>
+        {canEdit && (
+          <span className="inline-flex items-center gap-2 rounded-lg bg-[#ff1a24] px-4 py-2 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(255,26,36,0.35)]">
+            ✎ Режим тренера: нажмите на игрока для правки
+          </span>
+        )}
       </div>
 
       {/* MAIN ROSTER: 5 Main + 2 Subs */}
@@ -168,8 +162,8 @@ export function RosterSection({
               key={player.id}
               member={player}
               division="main"
-              editMode={editMode}
-              onEdit={() => setEditingMember({ division: "main", member: { ...player } })}
+              editMode={canEdit}
+              onEdit={() => canEdit && setEditingMember({ division: "main", member: { ...player } })}
             />
           ))}
         </div>
@@ -186,8 +180,8 @@ export function RosterSection({
                 key={player.id}
                 member={player}
                 division="main"
-                editMode={editMode}
-                onEdit={() => setEditingMember({ division: "main", member: { ...player } })}
+                editMode={canEdit}
+                onEdit={() => canEdit && setEditingMember({ division: "main", member: { ...player } })}
               />
             ))}
           </div>

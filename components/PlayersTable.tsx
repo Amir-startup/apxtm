@@ -5,6 +5,7 @@ import { TablePlayer } from "@/lib/types";
 
 interface PlayersTableProps {
   players: TablePlayer[];
+  canEdit: boolean;
   onAddPlayer: (player: Omit<TablePlayer, "id">) => void;
   onUpdatePlayer: (player: TablePlayer) => void;
   onDeletePlayer: (id: string) => void;
@@ -21,11 +22,13 @@ const EMPTY_FORM: Omit<TablePlayer, "id"> = {
   matchesPlayed: 0,
   isMvp: false,
   isTopPerformer: false,
+  nominations: [],
   notes: "",
 };
 
 export function PlayersTable({
   players,
+  canEdit,
   onAddPlayer,
   onUpdatePlayer,
   onDeletePlayer,
@@ -36,6 +39,7 @@ export function PlayersTable({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPlayer, setEditingPlayer] = useState<TablePlayer | null>(null);
   const [form, setForm] = useState<Omit<TablePlayer, "id">>(EMPTY_FORM);
+  const [nominationsInput, setNominationsInput] = useState("");
 
   const mvpPlayers = players.filter((p) => p.isMvp);
   const topTodayPlayers = players.filter((p) => p.isTopPerformer);
@@ -54,6 +58,7 @@ export function PlayersTable({
   const openAddModal = () => {
     setEditingPlayer(null);
     setForm(EMPTY_FORM);
+    setNominationsInput("");
     setModalOpen(true);
   };
 
@@ -68,18 +73,25 @@ export function PlayersTable({
       matchesPlayed: player.matchesPlayed,
       isMvp: player.isMvp,
       isTopPerformer: Boolean(player.isTopPerformer),
+      nominations: player.nominations || [],
       notes: player.notes || "",
     });
+    setNominationsInput((player.nominations || []).join(", "));
     setModalOpen(true);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.nickname.trim()) return;
+    const parsedNominations = nominationsInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const payload = { ...form, nominations: parsedNominations };
     if (editingPlayer) {
-      onUpdatePlayer({ ...form, id: editingPlayer.id });
+      onUpdatePlayer({ ...payload, id: editingPlayer.id });
     } else {
-      onAddPlayer(form);
+      onAddPlayer(payload);
     }
     setModalOpen(false);
   };
@@ -100,8 +112,7 @@ export function PlayersTable({
             ТАБЛИЦА ИГРОКОВ <span className="text-[#ff1a24]">APEX</span>
           </h2>
           <p className="mt-1 text-sm text-zinc-400">
-            Полный список игроков (от 1 до бесконечности) с возможностью добавления, редактирования,
-            удаления, выбора <span className="text-amber-400 font-semibold">MVP</span> и отметки{" "}
+            Список игроков команды с текущим рейтингом, <span className="text-amber-400 font-semibold">MVP</span> и отметкой{" "}
             <span className="text-emerald-400 font-semibold">Топ игра сегодня</span>.
           </p>
         </div>
@@ -114,13 +125,15 @@ export function PlayersTable({
             placeholder="Поиск по нику, роли..."
             className="rounded-lg border border-white/15 bg-[#0c0d12] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-red-500 focus:outline-none"
           />
-          <button
-            type="button"
-            onClick={openAddModal}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#ff1a24] px-4 py-2 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(255,26,36,0.35)] hover:bg-red-500 transition"
-          >
-            + Добавить игрока
-          </button>
+          {canEdit && (
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#ff1a24] px-4 py-2 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(255,26,36,0.35)] hover:bg-red-500 transition"
+            >
+              + Добавить игрока
+            </button>
+          )}
         </div>
       </div>
 
@@ -196,16 +209,21 @@ export function PlayersTable({
               <th className="py-3.5 px-4">Состав</th>
               <th className="py-3.5 px-4">Рейтинг / Счёт</th>
               <th className="py-3.5 px-4">Матчи</th>
-              <th className="py-3.5 px-4 text-center">MVP</th>
-              <th className="py-3.5 px-4 text-center">Топ сегодня</th>
-              <th className="py-3.5 px-4 text-right">Действия</th>
+              <th className="py-3.5 px-4">Номинации</th>
+              {canEdit && (
+                <>
+                  <th className="py-3.5 px-4 text-center">MVP</th>
+                  <th className="py-3.5 px-4 text-center">Топ сегодня</th>
+                  <th className="py-3.5 px-4 text-right">Действия</th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5 text-sm">
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-10 text-center text-zinc-500 font-mono text-xs">
-                  Игроков пока нет. Нажмите «+ Добавить игрока», чтобы добавить первого.
+                <td colSpan={canEdit ? 10 : 7} className="py-10 text-center text-zinc-500 font-mono text-xs">
+                  Игроков пока нет.
                 </td>
               </tr>
             ) : (
@@ -257,50 +275,70 @@ export function PlayersTable({
                     {player.rating}
                   </td>
                   <td className="py-3.5 px-4 font-mono text-zinc-300">{player.matchesPlayed}</td>
-                  <td className="py-3.5 px-4 text-center">
-                    <button
-                      type="button"
-                      onClick={() => onToggleMvp(player.id)}
-                      className={`rounded-md px-3 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                        player.isMvp
-                          ? "bg-amber-400 text-black hover:bg-amber-300 shadow"
-                          : "border border-amber-400/30 bg-amber-400/10 text-amber-300 hover:bg-amber-400 hover:text-black"
-                      }`}
-                    >
-                      {player.isMvp ? "★ MVP" : "Сделать MVP"}
-                    </button>
+                  <td className="py-3.5 px-4">
+                    {(player.nominations?.length || 0) > 0 ? (
+                      <div className="flex flex-wrap gap-1">
+                        {player.nominations?.map((nom, i) => (
+                          <span
+                            key={i}
+                            className="inline-flex items-center rounded border border-purple-400/35 bg-purple-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-purple-200"
+                          >
+                            🏅 {nom}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="font-mono text-xs text-zinc-600">—</span>
+                    )}
                   </td>
-                  <td className="py-3.5 px-4 text-center">
-                    <button
-                      type="button"
-                      onClick={() => onToggleTopPerformer(player.id)}
-                      className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                        player.isTopPerformer
-                          ? "bg-emerald-400 text-black hover:bg-emerald-300 shadow"
-                          : "border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400 hover:text-black"
-                      }`}
-                    >
-                      {player.isTopPerformer ? "🔥 Топ" : "Отметить"}
-                    </button>
-                  </td>
-                  <td className="py-3.5 px-4 text-right">
-                    <div className="inline-flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(player)}
-                        className="rounded border border-white/15 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-red-500 hover:text-white transition"
-                      >
-                        Ред.
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onDeletePlayer(player.id)}
-                        className="rounded border border-red-500/30 bg-red-950/30 px-2.5 py-1 font-mono text-[11px] text-red-300 hover:bg-red-600 hover:text-white transition"
-                      >
-                        Удалить
-                      </button>
-                    </div>
-                  </td>
+                  {canEdit && (
+                    <>
+                      <td className="py-3.5 px-4 text-center">
+                        <button
+                          type="button"
+                          onClick={() => onToggleMvp(player.id)}
+                          className={`rounded-md px-3 py-1 font-mono text-[11px] font-bold uppercase transition ${
+                            player.isMvp
+                              ? "bg-amber-400 text-black hover:bg-amber-300 shadow"
+                              : "border border-amber-400/30 bg-amber-400/10 text-amber-300 hover:bg-amber-400 hover:text-black"
+                          }`}
+                        >
+                          {player.isMvp ? "★ MVP" : "Сделать MVP"}
+                        </button>
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <button
+                          type="button"
+                          onClick={() => onToggleTopPerformer(player.id)}
+                          className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
+                            player.isTopPerformer
+                              ? "bg-emerald-400 text-black hover:bg-emerald-300 shadow"
+                              : "border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400 hover:text-black"
+                          }`}
+                        >
+                          {player.isTopPerformer ? "🔥 Топ" : "Отметить"}
+                        </button>
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(player)}
+                            className="rounded border border-white/15 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-red-500 hover:text-white transition"
+                          >
+                            Ред.
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onDeletePlayer(player.id)}
+                            className="rounded border border-red-500/30 bg-red-950/30 px-2.5 py-1 font-mono text-[11px] text-red-300 hover:bg-red-600 hover:text-white transition"
+                          >
+                            Удалить
+                          </button>
+                        </div>
+                      </td>
+                    </>
+                  )}
                 </tr>
               ))
             )}
@@ -398,6 +436,19 @@ export function PlayersTable({
                     className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block font-mono text-xs text-zinc-400 mb-1">
+                  Номинации (через запятую, если есть)
+                </label>
+                <input
+                  type="text"
+                  value={nominationsInput}
+                  onChange={(e) => setNominationsInput(e.target.value)}
+                  placeholder="Например: MVP турнира, Лучший снайпер"
+                  className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:border-purple-400 focus:outline-none"
+                />
               </div>
 
               <div>

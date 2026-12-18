@@ -6,6 +6,8 @@ import { CoachInfo, TablePlayer } from "@/lib/types";
 interface CoachPanelProps {
   coach: CoachInfo;
   players: TablePlayer[];
+  unlocked: boolean;
+  onSetUnlocked: (val: boolean) => void;
   onUpdateCoach: (coach: CoachInfo) => void;
   onAddPlayer: (player: Omit<TablePlayer, "id">) => void;
   onUpdatePlayer: (player: TablePlayer) => void;
@@ -18,6 +20,8 @@ interface CoachPanelProps {
 export function CoachPanel({
   coach,
   players,
+  unlocked,
+  onSetUnlocked,
   onUpdateCoach,
   onAddPlayer,
   onUpdatePlayer,
@@ -27,7 +31,6 @@ export function CoachPanel({
   onOpenRosterEdit,
 }: CoachPanelProps) {
   const [passwordInput, setPasswordInput] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
 
   const [newNickname, setNewNickname] = useState("");
@@ -42,7 +45,7 @@ export function CoachPanel({
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     if (passwordInput.trim() === (coach.password || "jihawdlhjls;a'")) {
-      setUnlocked(true);
+      onSetUnlocked(true);
       setAuthError("");
       setPasswordInput("");
     } else {
@@ -160,7 +163,7 @@ export function CoachPanel({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setUnlocked(false)}
+                      onClick={() => onSetUnlocked(false)}
                       className="rounded border border-red-500/30 bg-red-950/40 px-2.5 py-1 font-mono text-[11px] text-red-300 hover:bg-red-600 hover:text-white"
                     >
                       Выйти
