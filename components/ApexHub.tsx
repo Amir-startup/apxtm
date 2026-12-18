@@ -2,11 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import { DEFAULT_APEX_DATA } from "@/lib/default-data";
-import { ApexTeamData, DivisionType, RosterMember, TablePlayer, TeamMatch } from "@/lib/types";
+import {
+  ApexTeamData,
+  CoachInfo,
+  DivisionType,
+  RosterMember,
+  TablePlayer,
+  TeamMatch,
+} from "@/lib/types";
 import { HeroBanner } from "./HeroBanner";
 import { RosterSection } from "./RosterSection";
 import { PlayersTable } from "./PlayersTable";
 import { MatchesSection } from "./MatchesSection";
+import { CoachPanel } from "./CoachPanel";
 
 const STORAGE_KEY = "apex_team_hub_v2";
 
@@ -114,6 +122,17 @@ export function ApexHub() {
     persistData({ ...data, playersTable: nextList });
   };
 
+  const handleToggleTopPerformer = (id: string) => {
+    const nextList = data.playersTable.map((p) =>
+      p.id === id ? { ...p, isTopPerformer: !p.isTopPerformer } : p
+    );
+    persistData({ ...data, playersTable: nextList });
+  };
+
+  const handleUpdateCoach = (coach: CoachInfo) => {
+    persistData({ ...data, coach });
+  };
+
   const handleAddMatch = (match: Omit<TeamMatch, "id">) => {
     const nextMatch: TeamMatch = { ...match, id: createId("m") };
     persistData({ ...data, matches: [nextMatch, ...data.matches] });
@@ -162,6 +181,9 @@ export function ApexHub() {
             </a>
             <a href="#matches" className="hover:text-red-400 transition">
               Матчи
+            </a>
+            <a href="#coach-panel" className="hover:text-red-400 transition">
+              Капитан / Тренер
             </a>
           </nav>
 
@@ -213,6 +235,7 @@ export function ApexHub() {
           onUpdatePlayer={handleUpdateTablePlayer}
           onDeletePlayer={handleDeleteTablePlayer}
           onToggleMvp={handleToggleMvp}
+          onToggleTopPerformer={handleToggleTopPerformer}
         />
 
         <MatchesSection
@@ -221,6 +244,18 @@ export function ApexHub() {
           onUpdateMatch={handleUpdateMatch}
           onDeleteMatch={handleDeleteMatch}
           onClickApexTeam={handleClickApexTeam}
+        />
+
+        <CoachPanel
+          coach={data.coach}
+          players={data.playersTable}
+          onUpdateCoach={handleUpdateCoach}
+          onAddPlayer={handleAddTablePlayer}
+          onUpdatePlayer={handleUpdateTablePlayer}
+          onDeletePlayer={handleDeleteTablePlayer}
+          onToggleMvp={handleToggleMvp}
+          onToggleTopPerformer={handleToggleTopPerformer}
+          onOpenRosterEdit={handleClickApexTeam}
         />
       </main>
 

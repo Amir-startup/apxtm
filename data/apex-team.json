@@ -2,6 +2,13 @@
   "teamName": "APEX TEAM",
   "tagline": "ESPORTS PROGRAM + FOR THOSE WHO BELIEVE",
   "seasonLabel": "SEASON 2026 // MAIN & ACADEMY",
+  "coach": {
+    "nickname": "Lontef",
+    "realName": "Кошкомальчиков Фембой",
+    "role": "COACH / CAPTAIN",
+    "photoUrl": "/players/coach-lontef.png",
+    "password": "apex2026"
+  },
   "mainRoster": [
     {
       "id": "main-1",
@@ -208,26 +215,6 @@
     }
   ],
   "matches": [
-    {
-      "id": "m-1",
-      "title": "Apex Team VS Furia",
-      "date": "2026-12-20",
-      "time": "19:00",
-      "tournament": "VCT / CHALLENGERS OPEN",
-      "format": "BO3",
-      "status": "upcoming",
-      "score": ""
-    },
-    {
-      "id": "m-2",
-      "title": "Apex Team VS NAVI",
-      "date": "2026-12-23",
-      "time": "21:00",
-      "tournament": "APEX WINTER CUP",
-      "format": "BO3",
-      "status": "upcoming",
-      "score": ""
-    },
     {
       "id": "m-3",
       "title": "Apex Academy VS Spirit Academy",
