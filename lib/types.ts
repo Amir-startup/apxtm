@@ -11,6 +11,8 @@ export interface RosterMember {
   slotType: RosterSlotType; // "main" (5) | "sub" (2)
   photoUrl?: string; // custom URL or base64 data URL
   tagline?: string;
+  bio?: string; // Кто он в команде
+  originStory?: string; // С чего начинал
 }
 
 export interface TablePlayer {

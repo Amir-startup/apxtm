@@ -21,6 +21,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "main",
       photoUrl: "/players/player-1.png",
       tagline: "PRECISION UNDER PRESSURE",
+      bio: "Капитан и IGL основного состава APEX TEAM. Координирует команду в ключевых раундах и строит тактику.",
+      originStory: "Начинал с компьютерных клубов и ночных миксов, где собрал свой первый стак и выиграл локальный LAN.",
     },
     {
       id: "main-2",
@@ -31,6 +33,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "main",
       photoUrl: "/players/player-2.png",
       tagline: "ENTRY FRAGGER",
+      bio: "Главный дуэлянт и энтри-фраггер команды. Открывает точки первым и задаёт темп игры.",
+      originStory: "Стартовал на старом ноутбуке в 60 FPS, сутками тренируя аим на дм-серверах до попадания в топ ладдера.",
     },
     {
       id: "main-3",
@@ -41,6 +45,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "main",
       photoUrl: "/players/player-3.jpg",
       tagline: "MAP CONTROL",
+      bio: "Контроллер и мастер позиционной игры. Держит карту под контролем и закрывает тайминги.",
+      originStory: "Начинал как обычный пабер, затем увлёкся разбором демок про-игроков и стал лучшим саппортом региона.",
     },
     {
       id: "main-4",
@@ -51,6 +57,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "main",
       photoUrl: "/players/player-4.jpg",
       tagline: "FLASH & INFO",
+      bio: "Инициатор и второй коллер. Создаёт пространство флешками и находит слабые места в обороне соперника.",
+      originStory: "Пришёл из любительских онлайн-турниров, где выделялся нестандартными раскидками и чтением игры.",
     },
     {
       id: "main-5",
@@ -61,6 +69,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "main",
       photoUrl: "/players/player-5.png",
       tagline: "SITE ANCHOR",
+      bio: "Опорник и клатч-игрок. Спокойно принимает выходы и вытаскивает безнадёжные ситуации 1vX.",
+      originStory: "Начинал в полупрофессиональных миксах, заработав репутацию самого хладнокровного опорника.",
     },
     {
       id: "main-sub-1",
@@ -71,6 +81,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "sub",
       photoUrl: "/players/player-6.png",
       tagline: "SIXTH MAN",
+      bio: "Универсальный шестой игрок, готовый закрыть любую роль и усилить состав на любой карте.",
+      originStory: "Начинал с фейсит-хабов и быстро пробился в основу запасных благодаря гибкому пулу агентов.",
     },
     {
       id: "main-sub-2",
@@ -81,6 +93,8 @@ export const DEFAULT_APEX_DATA: ApexTeamData = {
       slotType: "sub",
       photoUrl: "/players/player-7.jpg",
       tagline: "RESERVE SNIPER",
+      bio: "Резервный снайпер с агрессивным стилем и молниеносной реакцией на дальних дистанциях.",
+      originStory: "С первых дней в игре тренировал только снайперскую винтовку и пробился через открытые квалификации.",
     },
   ],
   academyRoster: [],

@@ -58,47 +58,38 @@ body {
   box-shadow: inset 3px 0 0 #facc15;
 }
 
-@keyframes waveFloatSlow {
-  0%,
+@keyframes apexPopUp {
+  0% {
+    opacity: 0;
+    transform: translateY(42px) scale(0.92);
+    filter: blur(4px);
+  }
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -14px, 0) scale(1.02);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
-@keyframes waveFloatMedium {
-  0%,
+@keyframes apexTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    letter-spacing: 0.2em;
+  }
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-16px, 16px, 0) scale(1.015);
-  }
-}
-
-@keyframes waveFloatReverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(12px, 12px, 0);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.06em;
   }
 }
 
-.apex-wave-float-1 {
-  animation: waveFloatSlow 16s ease-in-out infinite;
-  transform-origin: center;
+.apex-hero-pop {
+  opacity: 0;
+  animation: apexPopUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.apex-wave-float-2 {
-  animation: waveFloatMedium 20s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.apex-wave-float-3 {
-  animation: waveFloatReverse 24s ease-in-out infinite;
-  transform-origin: center;
+.apex-title-reveal {
+  opacity: 0;
+  animation: apexTitleReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
 }

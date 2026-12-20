@@ -15,26 +15,14 @@ export function PlayerSilhouette({
 }: PlayerSilhouetteProps) {
   if (photoUrl) {
     return (
-      <div className="relative w-full h-full">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photoUrl}
-          alt={nickname}
-          className={`w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 ${
-            variant === "hero-slice" ? "brightness-90 contrast-110" : ""
-          }`}
-        />
-        {variant === "card" && (
-          <div className="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1 rounded bg-black/75 px-2 py-0.5 border border-red-500/40 backdrop-blur-sm">
-            <span className="flex h-3.5 w-3.5 items-center justify-center rounded-[2px] bg-[#ff1a24] font-display text-[9px] font-black text-white">
-              A
-            </span>
-            <span className="font-mono text-[9px] font-bold tracking-wider text-white">
-              APEX TEAM
-            </span>
-          </div>
-        )}
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photoUrl}
+        alt={nickname}
+        className={`w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105 ${
+          variant === "hero-slice" ? "brightness-90 contrast-110" : ""
+        }`}
+      />
     );
   }
 

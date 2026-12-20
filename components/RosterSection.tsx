@@ -289,6 +289,43 @@ export function RosterSection({
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 gap-3">
+                <div>
+                  <label className="block font-mono text-xs text-zinc-400 mb-1">
+                    Кто он в команде
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={editingMember.member.bio || ""}
+                    onChange={(e) =>
+                      setEditingMember({
+                        ...editingMember,
+                        member: { ...editingMember.member, bio: e.target.value },
+                      })
+                    }
+                    placeholder="Описание роли и стиля игры..."
+                    className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-xs text-zinc-400 mb-1">
+                    С чего начинал
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={editingMember.member.originStory || ""}
+                    onChange={(e) =>
+                      setEditingMember({
+                        ...editingMember,
+                        member: { ...editingMember.member, originStory: e.target.value },
+                      })
+                    }
+                    placeholder="История пути игрока..."
+                    className="w-full rounded-lg border border-white/15 bg-black/60 px-3 py-2 text-sm text-white focus:border-red-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
               {/* Photo Upload or URL */}
               <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-2">
                 <div className="flex items-center justify-between">
